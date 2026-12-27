@@ -1,0 +1,71 @@
+.badge {
+  position: absolute;
+  right: clamp(0px, 1vw, 12px);
+  bottom: 24px;
+  z-index: 4;
+  width: clamp(124px, 10.5vw, 152px);
+  aspect-ratio: 1;
+  display: block;
+  border-radius: 50%;
+  color: #f4f1ea;
+  cursor: pointer;
+}
+
+.badge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ring {
+  transform-origin: 100px 100px;
+}
+
+.text {
+  fill: currentColor;
+  font-size: 12.4px;
+  font-weight: 750;
+  letter-spacing: .085em;
+}
+
+.shape {
+  fill: #f4f1ea;
+  transform-origin: 100px 100px;
+  transition: fill .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+
+.arrow {
+  transform-origin: 100px 100px;
+  transition: transform .38s cubic-bezier(.22, 1, .36, 1);
+}
+
+.badge:hover .shape,
+.badge:focus-visible .shape {
+  fill: var(--lime);
+  transform: scale(1.045);
+}
+
+.badge:hover .arrow,
+.badge:focus-visible .arrow {
+  transform: rotate(135deg);
+}
+
+.badge:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 6px;
+}
+
+@media(max-width:767px) {
+  .badge {
+    display: none;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  .shape,
+  .arrow {
+    transition: none;
+  }
+}

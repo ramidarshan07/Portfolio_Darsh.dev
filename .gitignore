@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.env*
+wave.png
+*.log
+
+check*.png
+wave*.png

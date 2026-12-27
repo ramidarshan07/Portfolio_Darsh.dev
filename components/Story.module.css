@@ -1,0 +1,80 @@
+.section {
+  background: #121212;
+  color: #f4f1ea;
+  padding: clamp(72px, 9vw, 130px) 0;
+}
+
+.heading {
+  margin: 0;
+  color: #f4f1ea;
+  font-size: clamp(32px, 7.6vw, 112px);
+  font-weight: 900;
+  line-height: 0.96;
+  letter-spacing: -0.002em;
+  text-transform: uppercase;
+}
+
+.rule {
+  width: 100%;
+  height: 5px;
+  background: var(--lime);
+  margin: clamp(18px, 2.2vw, 28px) 0 clamp(32px, 4vw, 56px);
+}
+
+.body {
+  margin-left: clamp(0px, 22vw, 290px);
+}
+
+.tail {
+  white-space: nowrap;
+}
+
+.body p {
+  margin: 0;
+  color: #e8e6df;
+  font-size: clamp(18px, 1.85vw, 26px);
+  font-weight: 500;
+  line-height: 1.52;
+  letter-spacing: -0.015em;
+  max-width: none;
+}
+
+.body p+p {
+  margin-top: clamp(24px, 3vw, 40px);
+}
+
+.mark {
+  display: inline-block;
+  width: 0.86em;
+  height: 0.86em;
+  color: var(--lime);
+  vertical-align: -0.08em;
+  margin-inline: 0.1em;
+}
+
+.mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 900px) {
+  .body {
+    margin-left: clamp(0px, 12vw, 100px);
+  }
+}
+
+@media (max-width: 767px) {
+  .rule {
+    height: 4px;
+  }
+
+  .body {
+    margin-left: 0;
+    max-width: 100%;
+  }
+
+  .body p {
+    font-size: clamp(16px, 4.4vw, 20px);
+  }
+}
