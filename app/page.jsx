@@ -12,6 +12,8 @@ import {
   Check,
 } from "lucide-react";
 import {
+  SiWordpress,
+  SiShopify,
   SiReact,
   SiNextdotjs,
   SiJavascript,
@@ -20,24 +22,47 @@ import {
   SiMongodb,
   SiGit,
   SiTypescript,
+  SiTailwindcss,
 } from "react-icons/si";
 import Header, { Brand } from "../components/Header";
 import Hero from "../components/Hero";
 import Wave from "../components/Wave";
 import About from "../components/About";
 import Story from "../components/Story";
-import { email, experience, projects, services } from "./content";
+import Build from "../components/Build";
+import { email, projects, services } from "./content";
+
+function MotionLogo(props) {
+  return (
+    <svg {...props} viewBox="0 0 72 24" fill="currentColor" style={{ width: "1.65em" }}>
+      <path d="M27 0 13 24H0L11 5Q14 0 19 0ZM51 0 37 24H17L28 5Q31 0 36 0Z" />
+      <circle cx="59" cy="12" r="12" />
+    </svg>
+  );
+}
 
 const skills = {
-  React: SiReact,
+  "React.js": SiReact,
   "Next.js": SiNextdotjs,
   JavaScript: SiJavascript,
   TypeScript: SiTypescript,
+  "Tailwind CSS": SiTailwindcss,
+  Motion: MotionLogo,
   "Node.js": SiNodedotjs,
   Express: SiExpress,
   MongoDB: SiMongodb,
+  WordPress: SiWordpress,
   Git: SiGit,
+  Shopify: SiShopify,
 };
+
+function SectionDivider() {
+  return (
+    <div className="section-divider" aria-hidden="true">
+      <div className="wrap" />
+    </div>
+  );
+}
 
 function Section({ id, title, children }) {
   return (
@@ -131,38 +156,28 @@ export default function Page() {
       <main>
         <Hero />
         <Wave />
+        <SectionDivider />
         <About />
+        <SectionDivider />
         <Story />
-        <Section id="skills" title="Technical skills">
-          <div className="row g-3">
-            {Object.entries(skills).map(([name, Icon], i) => (
-              <div className="col-6 col-md-3" key={name}>
-                <motion.div
-                  className="card skill"
-                  initial={{ y: 12 }}
-                  whileInView={{ y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.045 }}
-                >
-                  <Icon />
-                  {name}
-                </motion.div>
-              </div>
+        <SectionDivider />
+        <section id="skills" aria-label="Technical skills">
+          <div className="skills-track">
+            {[0, 1].map(copy => (
+              <ul key={copy} aria-hidden={copy === 1}>
+                {Object.entries(skills).map(([name, Icon]) => (
+                  <li key={name}>
+                    <Icon aria-hidden="true" />
+                    {name}
+                  </li>
+                ))}
+              </ul>
             ))}
           </div>
-        </Section>
-        <Section id="experience" title="Work experience">
-          {experience.map(([date, role, company, text]) => (
-            <article className="row g-3" key={company}>
-              <span className="col-lg-3">{date}</span>
-              <div className="col-lg-4">
-                <strong>{role}</strong>
-                {company}
-              </div>
-              <p className="col-lg-5">{text}</p>
-            </article>
-          ))}
-        </Section>
+        </section>
+        <SectionDivider />
+        <Build />
+        <SectionDivider />
         <Section id="projects" title="Featured projects">
           <div className="row g-3">
             {projects.map((item, i) => (
@@ -170,6 +185,7 @@ export default function Page() {
             ))}
           </div>
         </Section>
+        <SectionDivider />
         <Section id="services" title="Services">
           <div className="row g-3">
             {services.map(([name, text], i) => {
@@ -186,8 +202,10 @@ export default function Page() {
             })}
           </div>
         </Section>
+        <SectionDivider />
         <Contact />
       </main>
+      <SectionDivider />
       <footer className="wrap bar">
         <Brand />
         <small>© {new Date().getFullYear()} Darshan Rami</small>

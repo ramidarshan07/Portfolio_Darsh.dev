@@ -1,4 +1,5 @@
-import { motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { useInView, useReducedMotion } from "motion/react";
 import { Globe } from "lucide-react";
 import { marks } from "./About";
 import styles from "./Story.module.css";
@@ -13,22 +14,63 @@ function InlineMark({ index }) {
   );
 }
 
+export function AnimatedHeading({ title, id }) {
+  const heading = useRef(null);
+  const visible = useInView(heading);
+  const reduceMotion = useReducedMotion();
+  const [swap, setSwap] = useState(null);
+
+  useEffect(() => {
+    if (!visible || reduceMotion) {
+      setSwap(null);
+      return;
+    }
+
+    const positions = [...title.matchAll(/[A-Z]/g)].map(match => match.index);
+    let previous;
+    let icon = Math.floor(Math.random() * marks.length);
+    function next() {
+      const choices = positions.filter(index => index !== previous);
+      previous = choices[Math.floor(Math.random() * choices.length)];
+      icon = (icon + 1 + Math.floor(Math.random() * (marks.length - 1))) % marks.length;
+      setSwap({ index: previous, icon });
+    }
+    next();
+    const timer = setInterval(next, 1000);
+    return () => clearInterval(timer);
+  }, [visible, reduceMotion, title]);
+
+  return (
+    <>
+    <h2 ref={heading} id={id} className={styles.heading}
+      aria-label={title.replace("\n", " ")}>
+      <span aria-hidden="true">
+        {[...title].map((letter, index) => {
+          if (letter === "\n") return <br key={index} />;
+          if (letter === " ") return letter;
+          return (
+            <span key={index} className={styles.letter}>
+              {letter}
+              {swap?.index === index && (
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  {marks[swap.icon]}
+                </svg>
+              )}
+            </span>
+          );
+        })}
+      </span>
+    </h2>
+    <div className={styles.rule} aria-hidden="true" />
+    </>
+  );
+}
+
 export default function Story() {
   return (
     <section className={styles.section} aria-labelledby="story-heading">
-      <motion.div
-        className="wrap"
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <h2 id="story-heading" className={styles.heading}>
-          DESIGN FIRST, THEN
-          <br />
-          CODE
-        </h2>
-        <div className={styles.rule} aria-hidden="true" />
+      <div className="wrap">
+        <AnimatedHeading id="story-heading" title={"DESIGN FIRST, THEN\nCODE"} />
         <div className={styles.body}>
           <p>
             <InlineMark index={0} /> I’m Darshan Rami!{" "}
@@ -52,7 +94,7 @@ export default function Story() {
             using.
           </p>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

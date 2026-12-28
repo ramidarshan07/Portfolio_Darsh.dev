@@ -9,7 +9,14 @@ import {
   AnimatePresence,
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ArrowDown, Mail, Rocket, Sparkles, Blocks } from "lucide-react";
+import {
+  ArrowUpRight,
+  ArrowDown,
+  Mail,
+  Rocket,
+  Sparkles,
+  Blocks,
+} from "lucide-react";
 import {
   SiReact,
   SiMongodb,
@@ -221,7 +228,7 @@ export default function Hero() {
               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             >
               <span>
-                About Darsh.
+                Hi, I'M Darshan.
                 <i>
                   <ArrowUpRight size={17} strokeWidth={2.5} />
                 </i>

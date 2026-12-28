@@ -1,17 +1,22 @@
 import "bootstrap/dist/css/bootstrap-grid.min.css";
 import "@fontsource-variable/manrope";
+import "lenis/dist/lenis.css";
+import SmoothScroll from "../components/SmoothScroll";
 import "./style.css";
 
 export const metadata = {
-  title: "Darshan Rami — Full Stack Developer",
+  title: "DARSH.DEV — Full Stack Developer",
   description:
-    "Explore Darshan Rami’s MERN stack projects, experience and web development services, from React interfaces to Node.js APIs.",
+    "Darshan Rami is a Senior Full-Stack Developer crafting design-first interfaces, AI-enabled systems, and scalable web apps built to solve real problems.",
 };
 
 export default function Layout({ children }) {
   return (
     <html lang="en">
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   );
 }
