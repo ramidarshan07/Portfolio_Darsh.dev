@@ -5,7 +5,6 @@ import {
   Layers,
   Monitor,
   Database,
-  Plus,
   ArrowUp,
   ArrowUpRight,
   Copy,
@@ -30,7 +29,8 @@ import Wave from "../components/Wave";
 import About from "../components/About";
 import Story from "../components/Story";
 import Build from "../components/Build";
-import { email, projects, services } from "./content";
+import Works from "../components/Works";
+import { email, services } from "./content";
 
 function MotionLogo(props) {
   return (
@@ -81,40 +81,6 @@ function Section({ id, title, children }) {
         {children}
       </motion.div>
     </section>
-  );
-}
-
-function Project({ item, index }) {
-  const [expanded, set] = useState(false);
-  const Icon = [Layers, Monitor, Database][index];
-  return (
-    <div className="col-md-4">
-      <motion.button
-        whileHover={{ y: -6 }}
-        className={"card project p" + index}
-        aria-expanded={expanded}
-        onClick={() => set(!expanded)}
-      >
-        <span className="poster">
-          <Icon />
-          {item[0]}
-        </span>
-        <strong>
-          {item[1]}
-          <Plus style={{ rotate: expanded ? "45deg" : "0deg" }} />
-        </strong>
-        <small>{item[2]}</small>
-        {expanded && (
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="detail"
-          >
-            {item[3]}
-          </motion.span>
-        )}
-      </motion.button>
-    </div>
   );
 }
 
@@ -178,13 +144,7 @@ export default function Page() {
         <SectionDivider />
         <Build />
         <SectionDivider />
-        <Section id="projects" title="Featured projects">
-          <div className="row g-3">
-            {projects.map((item, i) => (
-              <Project key={item[0]} index={i} item={item} />
-            ))}
-          </div>
-        </Section>
+        <Works />
         <SectionDivider />
         <Section id="services" title="Services">
           <div className="row g-3">

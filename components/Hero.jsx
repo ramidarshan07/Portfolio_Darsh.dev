@@ -163,7 +163,7 @@ export default function Hero() {
           </p>,
           <div key="actions" className="actions">
             <a className="pill fill" href="#projects">
-              View Projects <ArrowUpRight />
+              View Selected Work <ArrowUpRight />
             </a>
             <a className="pill" href="#contact">
               <Mail /> Contact Me

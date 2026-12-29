@@ -170,8 +170,7 @@ nav,
 .actions,
 .social,
 .role,
-.scroll,
-.poster {
+.scroll {
   display: flex;
   align-items: center
 }
@@ -440,8 +439,7 @@ h2 {
   font-weight: 800
 }
 
-p,
-.detail {
+p {
   color: #aaa;
   line-height: 1.75;
   margin: 16px 0 0;
@@ -822,43 +820,11 @@ strong {
   margin-top: 25px
 }
 
-.project {
-  height: auto
-}
-
-.poster {
-  justify-content: center;
-  aspect-ratio: 1.55;
-  border-radius: 12px;
-  background: var(--lime);
-  color: #121212;
-  font-weight: 850;
-  font-size: clamp(26px, 3vw, 50px);
-  letter-spacing: -.06em;
-  gap: 8px;
-  margin-bottom: 22px
-}
-
-.poster svg {
-  width: 1em;
-  height: 1em
-}
-
-.p1 .poster {
-  background: #baaaff
-}
-
-.p2 .poster {
-  background: #ffb681
-}
-
 small {
   color: #aaa
 }
 
-.detail {
-  display: block
-}
+
 
 #contact {
   background: #191919

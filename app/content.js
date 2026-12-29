@@ -1,11 +1,6 @@
 export const waveLabels = ['FRONTEND DEVELOPER', 'CUSTOM PLATFORMS', 'E-COMMERCE PLATFORMS', 'SAAS PRODUCT', 'BACKEND DEVELOPER', 'DESIGN']
 export const email = 'darshan@example.com'
 export const links = ['Home', 'About', 'Skills', 'Projects', 'Services']
-export const projects = [
-  ['Pulse', 'Analytics dashboard', 'Next.js · MongoDB', 'An analytics workspace that lets store owners compare revenue, filter orders by date and export monthly reports.'],
-  ['Relay', 'Team workspace', 'React · Node.js · Socket.IO', 'A live project board with shared tasks, threaded discussions and instant notifications for distributed teams.'],
-  ['Forma', 'Furniture storefront', 'Next.js · Express · Stripe', 'A catalog for independent furniture makers with configurable finishes, saved collections and a streamlined checkout.']
-]
 export const services = [
   ['Web applications', 'From a first prototype to a production app with accounts, payments and admin tools.'],
   ['Frontend development', 'Responsive interfaces, accessible components and purposeful animation in React and Next.js.'],

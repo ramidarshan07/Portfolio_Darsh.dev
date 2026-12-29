@@ -14,8 +14,12 @@ console.log(width,await page.evaluate(()=>[document.documentElement.scrollWidth,
 if([1440,390].includes(width))await require('sharp')(await page.screenshot()).resize({width:width/2}).png().toFile('check'+width+'.png')
 if(width<1050)await page.click('.menu')
 await page.click('nav a[href="#projects"]',{timeout:3000})
-await page.click('.project',{timeout:4000})
-await page.waitForSelector('.detail',{timeout:2000})
+const panels=page.locator('#projects button')
+if(await panels.count()!==5)throw Error('Expected five project panels')
+const second=panels.nth(1)
+if(width>800)await second.hover()
+else await second.click()
+await page.waitForSelector('#projects button:nth-child(2)[aria-expanded=true]',{timeout:2000})
 }
 }finally{await browser.close()}
 })()
