@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 import face from "../app/icon.png";
 import { links } from "../app/content";
+import AvatarDialog from "./AvatarDialog";
 
 export function Brand() {
   return (
@@ -14,14 +15,16 @@ export function Brand() {
   );
 }
 
-export default function Header() {
+export default function Header({ page = "home" }) {
+  const home = page === "home" ? "" : "/";
   const [open, toggle] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, set] = useState("Home");
+  const [active, set] = useState(page);
   useEffect(() => {
     const sections = [...document.querySelectorAll("section")];
     function update() {
       setScrolled(window.scrollY > 0);
+      if (page !== "home") return;
       set(
         sections
           .filter((s) => s.getBoundingClientRect().top < innerHeight * 0.4)
@@ -38,7 +41,7 @@ export default function Header() {
       window.removeEventListener("scroll", update);
       window.removeEventListener("keydown", close);
     };
-  }, []);
+  }, [page]);
   return (
     <header className={scrolled ? "scrolled" : ""}>
       <div
@@ -47,12 +50,14 @@ export default function Header() {
           if (e.target.closest("a")) toggle(false);
         }}
       >
-        <a className="brand brand-header" href="#home">
-          <Image src={face} width={44} height={44} alt="" />
-          <span className="brand-name">darsh</span>
-          <span className="brand-dot">.</span>
-          <span className="brand-ext">dev</span>
-        </a>
+        <div className="brand brand-header">
+          <AvatarDialog onOpen={() => toggle(false)} />
+          <a href={home + "#home"}>
+            <span className="brand-name">darsh</span>
+            <span className="brand-dot">.</span>
+            <span className="brand-ext">dev</span>
+          </a>
+        </div>
         <a className="pill talk" href="#contact">
           Let’s Talk <ArrowUpRight size={19} />
         </a>
@@ -72,7 +77,7 @@ export default function Header() {
             return (
               <a
                 key={id}
-                href={"#" + id}
+                href={id === "about" || id === "capabilities" ? "/" + id : home + "#" + id}
                 aria-current={active === id ? "location" : undefined}
               >
                 {label}

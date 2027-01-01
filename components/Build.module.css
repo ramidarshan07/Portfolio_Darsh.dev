@@ -125,6 +125,12 @@
   pointer-events: none;
 }
 
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(16px) scale(.84); }
+  70% { opacity: 1; transform: scale(1.035); }
+  to { opacity: 1; transform: none; }
+}
+
 @keyframes enterAvatar {
   from { opacity: 0; transform: translateY(12px); }
 }
@@ -134,9 +140,23 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .layout[data-entered=false] { --play: paused; }
+  .grid button, .details {
+    animation: popIn .42s ease-out calc(.5s + var(--order) * .12s) backwards;
+    animation-play-state: var(--play, running);
+  }
+  .grid button:focus-visible { animation: none; }
   .tools > svg:hover { transform: rotate(-10deg); }
   .spin > svg { animation: rotateIcon 12s linear infinite; }
   .detail img { animation: enterAvatar .3s ease-out; }
+}
+
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+  .details { animation: none; }
+  .detail {
+    animation: popIn .42s ease-out calc(.5s + var(--order) * .12s) backwards;
+    animation-play-state: var(--play, running);
+  }
 }
 
 @media (max-width: 800px) {

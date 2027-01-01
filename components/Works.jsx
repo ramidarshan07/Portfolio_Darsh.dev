@@ -59,7 +59,7 @@ export default function Works() {
 
   return (
     <section id="projects" className="block wrap" aria-labelledby="works-heading">
-      <AnimatedHeading id="works-heading" title="MY WORKS" />
+      <AnimatedHeading id="works-heading" title="MY WORKS" rise />
       <div ref={panels} className={styles.panels}
         onPointerEnter={event => { if (event.pointerType === "mouse") setHovered(true); }}
         onPointerLeave={() => setHovered(false)}

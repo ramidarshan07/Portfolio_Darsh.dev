@@ -12,6 +12,7 @@ export default function SmoothScroll() {
       scroll?.destroy();
       scroll = reducedMotion.matches ? null : new Lenis({
         autoRaf: true,
+        virtualScroll: ({ event }) => !event.defaultPrevented,
         wheelMultiplier: 0.75,
         lerp: 0.12,
       });

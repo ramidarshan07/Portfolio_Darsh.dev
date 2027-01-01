@@ -1,15 +1,6 @@
-"use client";
-import { useState } from "react";
-import { motion, MotionConfig } from "motion/react";
-import {
-  Layers,
-  Monitor,
-  Database,
-  ArrowUp,
-  ArrowUpRight,
-  Copy,
-  Check,
-} from "lucide-react";
+﻿"use client";
+import { MotionConfig } from "motion/react";
+import { Contact, SectionDivider } from "../components/PageSections";
 import {
   SiWordpress,
   SiShopify,
@@ -23,14 +14,13 @@ import {
   SiTypescript,
   SiTailwindcss,
 } from "react-icons/si";
-import Header, { Brand } from "../components/Header";
+import Header from "../components/Header";
 import Hero from "../components/Hero";
 import Wave from "../components/Wave";
 import About from "../components/About";
 import Story from "../components/Story";
 import Build from "../components/Build";
 import Works from "../components/Works";
-import { email, services } from "./content";
 
 function MotionLogo(props) {
   return (
@@ -55,62 +45,6 @@ const skills = {
   Git: SiGit,
   Shopify: SiShopify,
 };
-
-function SectionDivider() {
-  return (
-    <div className="section-divider" aria-hidden="true">
-      <div className="wrap" />
-    </div>
-  );
-}
-
-function Section({ id, title, children }) {
-  return (
-    <section id={id} className="block">
-      <motion.div
-        className="wrap"
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.48 }}
-      >
-        <h2>
-          {title}
-          <span>.</span>
-        </h2>
-        {children}
-      </motion.div>
-    </section>
-  );
-}
-
-function Contact() {
-  const [label, set] = useState("Copy email");
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(email);
-      set("Copied");
-    } catch {
-      set("Select the email to copy it");
-    }
-    setTimeout(() => set("Copy email"), 2500);
-  }
-  return (
-    <Section id="contact" title="Let’s Talk">
-      <p>Have a project in mind or a role to discuss?</p>
-      <div className="actions">
-        <a href={"mailto:" + email} className="pill fill">
-          {email}
-          <ArrowUpRight />
-        </a>
-        <button className="pill" onClick={copy} aria-live="polite">
-          {label === "Copied" ? <Check /> : <Copy />}
-          {label}
-        </button>
-      </div>
-    </Section>
-  );
-}
 
 export default function Page() {
   return (
@@ -142,37 +76,16 @@ export default function Page() {
           </div>
         </section>
         <SectionDivider />
-        <Build />
+        <div className="charcoal">
+          <Build />
+        </div>
         <SectionDivider />
         <Works />
-        <SectionDivider />
-        <Section id="services" title="Services">
-          <div className="row g-3">
-            {services.map(([name, text], i) => {
-              const Icon = [Layers, Monitor, Database][i];
-              return (
-                <div className="col-md-4" key={name}>
-                  <div className="card service">
-                    <Icon />
-                    <strong>{name}</strong>
-                    <p>{text}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </Section>
-        <SectionDivider />
-        <Contact />
       </main>
       <SectionDivider />
-      <footer className="wrap bar">
-        <Brand />
-        <small>© {new Date().getFullYear()} Darshan Rami</small>
-        <a href="#home" aria-label="Back to top">
-          <ArrowUp />
-        </a>
-      </footer>
+      <div className="charcoal">
+        <Contact />
+      </div>
     </MotionConfig>
   );
 }

@@ -4,17 +4,17 @@ import { Globe } from "lucide-react";
 import { marks } from "./About";
 import styles from "./Story.module.css";
 
-function InlineMark({ index }) {
+export function InlineMark({ index, icon: Icon }) {
   return (
     <i className={styles.mark} aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="currentColor">
+      {Icon ? <Icon strokeWidth={1.8} /> : <svg viewBox="0 0 24 24" fill="currentColor">
         {marks[index % marks.length]}
-      </svg>
+      </svg>}
     </i>
   );
 }
 
-export function AnimatedHeading({ title, id }) {
+export function AnimatedHeading({ title, id, rise = false, as: Heading = "h2" }) {
   const heading = useRef(null);
   const visible = useInView(heading);
   const reduceMotion = useReducedMotion();
@@ -42,9 +42,9 @@ export function AnimatedHeading({ title, id }) {
 
   return (
     <>
-    <h2 ref={heading} id={id} className={styles.heading}
+    <Heading ref={heading} id={id} className={styles.heading}
       aria-label={title.replace("\n", " ")}>
-      <span aria-hidden="true">
+      <span aria-hidden="true" className={rise && visible ? styles.rise : undefined}>
         {[...title].map((letter, index) => {
           if (letter === "\n") return <br key={index} />;
           if (letter === " ") return letter;
@@ -60,7 +60,7 @@ export function AnimatedHeading({ title, id }) {
           );
         })}
       </span>
-    </h2>
+    </Heading>
     <div className={styles.rule} aria-hidden="true" />
     </>
   );

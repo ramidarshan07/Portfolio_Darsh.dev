@@ -1,4 +1,4 @@
-.hero-fade {
+﻿.hero-fade {
   position: absolute;
   inset: 0 calc(50% - 50vw);
   background: black;
@@ -110,8 +110,7 @@ button {
 a:hover,
 .headline .period,
 h2 span,
-.brand span,
-.service svg {
+.brand span {
   color: var(--lime)
 }
 
@@ -701,6 +700,10 @@ p {
     linear-gradient(#92928b, #92928b) center / 100% 1px no-repeat;
 }
 
+.charcoal {
+  background: #0d0e0f;
+}
+
 .block {
   padding: clamp(60px, 7vw, 110px) 0
 }
@@ -708,17 +711,6 @@ p {
 h2 {
   font-size: clamp(36px, 5vw, 74px);
   margin: 0 0 40px
-}
-
-.card {
-  display: block;
-  text-align: left;
-  width: 100%;
-  height: 100%;
-  background: #1b1b1b;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: clamp(16px, 2vw, 32px)
 }
 
 #skills {
@@ -798,26 +790,12 @@ h2 {
   }
 }
 
-.service svg {
-  width: 32px;
-  height: 32px;
-  transition: .35s
-}
-
-.card:hover {
-  border-color: #C7FF3E90
-}
-
 strong {
   display: flex;
   justify-content: space-between;
   font-size: clamp(18px, 1.5vw, 23px);
   color: white;
   letter-spacing: -.035em
-}
-
-.service strong {
-  margin-top: 25px
 }
 
 small {
@@ -827,17 +805,94 @@ small {
 
 
 #contact {
-  background: #191919
+  display: grid;
+  grid-template-columns: 60% 40%;
+  padding-bottom: 0;
+  overflow: hidden;
 }
 
-#contact h2 {
-  margin-bottom: 15px
+.contact-email {
+  display: inline-block;
+  font-size: min(5.6vw, 80px);
+  font-weight: 850;
+  letter-spacing: -.065em;
+  line-height: 1.06;
 }
 
-footer.bar {
-  height: 110px
+.contact-email:hover { color: inherit }
+.contact-email span { color: var(--lime) }
+
+.contact-links, .contact-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  margin-top: 26px;
+  padding-top: 22px;
 }
 
+.contact-links a {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  aspect-ratio: 1;
+  border: 1px solid #666;
+  border-radius: 50%;
+  font-size: 21px;
+}
+
+.contact-links a:hover { border-color: currentColor }
+.contact-bottom {
+  justify-content: space-between;
+  margin-top: clamp(40px, 6vw, 90px);
+  padding-bottom: 28px;
+  color: #bbb;
+  font-size: 15px;
+}
+
+.contact-avatar {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: end;
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+}
+
+/* Both layers use the same 800 x 1200 portrait, split at the watch. */
+.contact-avatar::before, .contact-avatar::after {
+  content: "";
+  position: absolute;
+  width: 132%;
+  left: -19%;
+  top: 0;
+  aspect-ratio: 2 / 3;
+  background: url(/hello.webp) center / contain no-repeat;
+  clip-path: polygon(0 0, 65% 0, 63% 21%, 62% 23%, 68% 29%, 78% 28%, 100% 28%, 100% 100%, 0 100%);
+}
+
+.contact-avatar::after {
+  clip-path: polygon(65% 15%, 85% 15%, 85% 27%, 68% 29.5%, 62% 23%, 63% 21%);
+  transform-origin: 72% 28.5%;
+  animation: greet 1.25s ease-in-out infinite alternate;
+}
+
+@keyframes greet {
+  from { transform: rotate(-6deg) }
+  to { transform: rotate(16deg) }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-avatar::after { animation: none }
+}
+
+@media (max-width: 800px) {
+  #contact { display: block }
+  .contact-email { font-size: 9vw }
+  #contact .actions { justify-content: start; gap: 8px }
+  #contact .pill { padding: 12px; font-size: 13px; gap: 5px }
+  .contact-avatar { width: min(85%, 320px); margin: 20px auto 0 }
+  .contact-bottom { margin-top: 0 }
+}
 .loader {
   position: fixed;
   inset: 0;
@@ -967,27 +1022,15 @@ footer.bar {
     padding: 12px 15px
   }
 
-  .talk {
-    padding: 7px 10px
+  header .talk {
+    display: none
   }
 
   .menu {
     margin-left: 4px
   }
 
-  #contact .actions {
-    justify-content: start
-  }
 
-  footer small {
-    font-size: 11px
-  }
-}
-
-@media(max-width:380px) {
-  .brand-header img {
-    display: none
-  }
 }
 
 @media(prefers-reduced-motion:reduce) {
